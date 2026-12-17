@@ -2,7 +2,7 @@
 
 A front-end build of the PurpleMerit Figma assignment. It covers the sign-in / sign-up flow, creator onboarding (profile and website), and the Bookings area (requests, upcoming calls and availability). The goal was to match the design as closely as possible.
 
-**Live demo:** _link added after deployment_
+**Live demo:** https://purplemerit-assignment-ebon.vercel.app
 
 ## Try it
 
@@ -64,7 +64,7 @@ No environment variables are needed.
 - Booking rules with "Reset to recommended".
 - Save states and toast, plus an unsaved-changes prompt when leaving the page.
 
-The other sidebar pages (Home, Messages, Analytics and so on) are simple placeholders so navigation works. They aren't part of the design.
+The home page (`/`) is the design's own lo-fi placeholder ("Landing Page — Lo-Fi (Dummy)" in the Figma file), which also sits behind the sign-in modal. The other sidebar pages (Home, Messages, Analytics and so on) are simple placeholders so navigation works. They aren't part of the design.
 
 ## Design notes
 
