@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens pulled from the Figma file (values measured via the Figma API).
+ * Names describe the role a colour plays in the design, not its hue.
+ */
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-inter: var(--font-inter-family), ui-sans-serif, system-ui, sans-serif;
+  --font-manrope: var(--font-manrope-family), ui-sans-serif, system-ui, sans-serif;
+  --font-figtree: var(--font-figtree-family), ui-sans-serif, sans-serif;
+  --font-dmsans: var(--font-dmsans-family), ui-sans-serif, sans-serif;
+  --font-urbanist: var(--font-urbanist-family), ui-sans-serif, sans-serif;
+
+  /* text */
+  --color-ink: #18171d; /* strongest text, primary buttons */
+  --color-heading: #353241; /* default body + headings */
+  --color-body: #5f5f69; /* secondary copy */
+  --color-subtle: #6c6c77; /* placeholders, captions */
+  --color-faint: #8a8a96; /* tertiary copy */
+  --color-on-dark: #c8c7d0; /* muted text on dark cards */
+
+  /* surfaces + lines */
+  --color-line: #e2e0e6; /* default border */
+  --color-divider: #f0eeeb;
+  --color-chip: #f1f0ec; /* email chip */
+  --color-soft: #f5f6f9; /* sidebar, badges */
+  --color-social: #fafaf8;
+  --color-dark-2: #2e2d34;
+  --color-disabled: #e5e5e8;
+  --color-disabled-text: #a6a6ad;
+
+  /* status */
+  --color-error: #db332e;
+  --color-error-deep: #9c2226;
+  --color-danger: #e5484d;
+  --color-warn-bg: #fff4e5;
+  --color-warn: #b06810;
+  --color-success: #339933;
+  --color-success-bg: #2e9260;
+  --color-brand: #592eff;
+
+  --shadow-card: 0 4px 12px 0 rgb(0 0 0 / 0.08);
+  --shadow-card-soft: 0 4px 16px 0 rgb(0 0 0 / 0.06);
+  --shadow-pop: 0 12px 32px -4px rgb(24 23 29 / 0.16), 0 2px 6px rgb(24 23 29 / 0.06);
+
+  --animate-fade-in: fade-in 160ms ease-out;
+  --animate-pop-in: pop-in 180ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  --animate-slide-in: slide-in 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-slide-in-left: slide-in-left 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-toast-in: toast-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-shake: shake 320ms ease-in-out;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pop-in {
+    from { opacity: 0; transform: translateY(6px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes slide-in {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+  @keyframes slide-in-left {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+  }
+  @keyframes toast-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-4px); }
+    40%, 80% { transform: translateX(4px); }
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+@layer base {
+  body {
+    background: #ffffff;
+    color: var(--color-heading);
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 2px solid #18171d;
+    outline-offset: 2px;
+  }
+
+  /* Hide the native password reveal in Edge so our own eye toggle is the only one. */
+  input::-ms-reveal,
+  input::-ms-clear {
+    display: none;
+  }
+}
+
+/* Zoom slider in the crop modal: 4px #e2e0e6 track, 18px white thumb with a dark ring. */
+.zoom-slider {
+  appearance: none;
+  background: transparent;
+}
+.zoom-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: #e2e0e6;
+}
+.zoom-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: #e2e0e6;
+}
+.zoom-slider::-webkit-slider-thumb {
+  appearance: none;
+  margin-top: -7px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #d9d9d9;
+  border: 1.5px solid rgb(0 0 0 / 0.2);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
+}
+.zoom-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #d9d9d9;
+  border: 1.5px solid rgb(0 0 0 / 0.2);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+/* Scrollbar of the website preview: 9px #d9d9d9 track, #8a8a94 thumb (Figma 3g). */
+@supports not selector(::-webkit-scrollbar) {
+  .site-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #8a8a94 #d9d9d9;
+  }
+}
+.site-scroll::-webkit-scrollbar {
+  width: 9px;
+}
+.site-scroll::-webkit-scrollbar-track {
+  background: #d9d9d9;
+  border-radius: 100px;
+}
+.site-scroll::-webkit-scrollbar-thumb {
+  background: #8a8a94;
+  border: 1px solid #d9d9d9;
+  border-radius: 100px;
+}
